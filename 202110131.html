@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Form</title>
+
+  <style>
+    *{ box-sizing:border-box }
+
+    body{
+      font-family: Arial, sans-serif;
+      background:#f3f5f7;
+      margin:0; padding:32px;
+      display:flex; justify-content:center;
+    }
+
+    form{
+      background:#ffffff;
+      width:720px;
+      padding:24px 28px;
+      border-radius:12px;
+      box-shadow:0 10px 24px rgba(0,0,0,.08);
+      border:1px solid #e5e5e5;
+    }
+
+    h1{
+      margin:0 0 20px;
+      text-align:center;
+      color:#1e90ff;
+    }
+
+    form > div{
+      display:grid;
+      grid-template-columns: 230px 1fr;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+
+    .nome > label,
+    .cpf > label,
+    .email > label,
+    .senha > label,
+    .tel > label,
+    .data > label,
+    .inscr > label,
+    .instr > label{
+      font-weight:700;
+      color:#0a9a2a;
+      justify-self:end;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="password"],
+    select{
+      width:100%;
+      padding:8px 10px;
+      border:1px solid #bbbbbb;
+      border-radius:6px;
+      outline:none;
+      box-shadow: inset 0 1px 0 rgba(0,0,0,.04);
+      font: inherit;
+    }
+    input:focus, select:focus{
+      border-color:#1e90ff;
+      box-shadow:0 0 0 3px rgba(30,144,255,.15);
+    }
+
+    .pro .titulo,
+    .estilo .titulo{
+      font-weight:700;
+      color:#d11a1a;
+      align-self:start;
+      justify-self:end;
+    }
+
+    .pro label.option,
+    .estilo label.option{
+      grid-column:2;
+      justify-self:start;
+      display:block;
+      font-weight:normal;
+    }
+
+    .senha-box{
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+    #toggleSenha{
+      padding:6px 10px;
+      border:1px solid #bbbbbb;
+      border-radius:6px;
+      background:#f5f5f5;
+      cursor:pointer;
+      font-size:14px;
+    }
+    #toggleSenha:hover{ background:#e0e0e0; }
+
+    .btns{
+      display:grid;
+      grid-template-columns: auto auto;
+      justify-content:center;
+      gap:12px;
+      margin-top:8px;
+    }
+    .btns button{
+      padding:9px 18px;
+      border-radius:8px;
+      border:1px solid #c9dfff;
+      background:#e7f0ff;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .btns button[type="reset"]{
+      background:#eeeeee; border-color:#dddddd;
+    }
+    .btns button:hover{ opacity:.9; }
+  </style>
+</head>
+<body>
+
+  <form>
+    <h1>Formulário</h1>
+
+    <div class="nome">
+      <label for="name">Nome completo:</label>
+      <input id="name" type="text">
+    </div>
+
+    <div class="cpf">
+      <label for="cpf">CPF:</label>
+      <input id="cpf" type="text">
+    </div>
+
+    <div class="email">
+      <label for="email">E-mail:</label>
+      <input id="email" type="text">
+    </div>
+
+    <div class="senha">
+      <label for="senha">Senha:</label>
+      <div class="senha-box">
+        <input id="senha" type="password">
+        <button type="button" id="toggleSenha">Mostrar</button>
+      </div>
+    </div>
+
+    <div class="tel">
+      <label for="tel">Telefone para contato:</label>
+      <input id="tel" type="text">
+    </div>
+
+    <div class="data">
+      <label for="data">Data de nascimento:</label>
+      <input id="data" type="date">
+    </div>
+
+    <div class="inscr">
+      <label for="inscr">Data de inscrição:</label>
+      <input id="inscr" type="date">
+    </div>
+
+    <div class="instr">
+      <label for="instrumento">Instrumento musical:</label>
+      <select name="instrumento" id="instrumento">
+        <option value="">Selecione um instrumento</option>
+        <option>Guitarra</option>
+        <option>Violão</option>
+        <option>Baixo</option>
+        <option>Bateria</option>
+        <option>Teclado</option>
+      </select>
+    </div>
+
+    <div class="pro">
+      <label class="titulo">Profissional?</label>
+      <label class="option"><input type="radio" name="pro" value="sim"> Sim</label>
+      <label class="option"><input type="radio" name="pro" value="nao"> Não</label>
+    </div>
+
+    <div class="estilo">
+      <label class="titulo">Estilo?</label>
+      <label class="option"><input type="checkbox" value="rock"> Rock &amp; Roll</label>
+      <label class="option"><input type="checkbox" value="pop"> Pop</label>
+      <label class="option"><input type="checkbox" value="bossa"> Bossa Nova</label>
+      <label class="option"><input type="checkbox" value="samba"> Samba</label>
+    </div>
+
+    <div class="btns">
+      <button type="submit">Enviar</button>
+      <button type="reset">Limpar</button>
+    </div>
+  </form>
+
+  <script>
+    const form = document.querySelector("form");
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const nome  = document.getElementById("name").value.trim();
+      const cpf   = document.getElementById("cpf").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("senha").value;
+      const tel   = document.getElementById("tel").value.trim();
+      const nasc  = document.getElementById("data").value;
+      const inscr = document.getElementById("inscr").value;
+
+      if(!nome || !cpf || !email || !senha || !tel || !nasc || !inscr){
+        alert("Preencha todos os campos!");
+        return;
+      }
+
+      if(nome.split(" ").length < 2 || /\d/.test(nome)){
+        alert("Nome inválido");
+        return;
+      }
+
+      if(cpf.replace(/\D/g,"").length != 11){
+        alert("CPF inválido");
+        return;
+      }
+
+      if(email.indexOf("@") == -1){
+        alert("E-mail inválido");
+        return;
+      }
+
+      if(senha.length < 12 || !/[0-9]/.test(senha) || !/[A-Z]/.test(senha)){
+        alert("Senha inválida");
+        return;
+      }
+
+      if(!/^\d{1,15}$/.test(tel)){
+        alert("Telefone inválido");
+        return;
+      }
+
+      const anoNasc = parseInt(nasc.split("-")[0],10);
+      if(anoNasc < 1980 || anoNasc > 2005){
+        alert("Data de nascimento inválida");
+        return;
+      }
+
+      const anoInsc = parseInt(inscr.split("-")[0],10);
+      const hoje = new Date().toISOString().split("T")[0];
+      if(anoInsc != 2025 || inscr >= hoje){
+        alert("Data de inscrição inválida");
+        return;
+      }
+
+      alert("Sucesso! Formulário validado.");
+      form.reset();
+    });
+
+    const btnLimpar = form.querySelector('button[type="reset"]');
+    btnLimpar.addEventListener("click", function(){
+      form.reset();
+      alert("Formulário limpo!");
+    });
+
+    const senhaInput = document.getElementById("senha");
+    const toggleBtn = document.getElementById("toggleSenha");
+    toggleBtn.addEventListener("click", function(){
+      if(senhaInput.type === "password"){
+        senhaInput.type = "text";
+        toggleBtn.textContent = "Ocultar";
+      } else {
+        senhaInput.type = "password";
+        toggleBtn.textContent = "Mostrar";
+      }
+    });
+  </script>
+</body>
+</html>
